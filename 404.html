@@ -1,0 +1,9 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Vorschau</title><style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;background:#fff;color:#111;font:18px/1.5 -apple-system,system-ui,sans-serif}p{margin:24px;max-width:22em;text-align:center}button{font:inherit;min-height:48px;padding:0 20px;border:0;border-radius:24px;background:#1b5fe0;color:#fff}@media(prefers-color-scheme:dark){body{background:#111;color:#fff}}</style><p id="t">Diese Vorschau ist abgelaufen oder der Link ist unvollständig. Bitte den Link aus dem Chat noch einmal öffnen.</p><script>
+// Noch nicht kopierte Anmerkungen überleben das Ende der Vorschau; sie liegen nur auf diesem Gerät
+(function () {
+  var t = document.getElementById('t'), ordner = location.search.slice(1) || location.pathname.split('/')[2] || '', n = null; if (location.search) t.textContent = 'Diese Vorschau ist abgelaufen und wurde gelöscht.';
+  try { n = localStorage.getItem('designer-anmerkungen /handy-vorschau/' + ordner + '/seite/'); } catch (e) { /* privates Fenster */ } if (!n || n === '[]') return;
+  var b = document.createElement('button'), text = 'Meine Anmerkungen aus der Vorschau, bitte umsetzen.\n\nFür Claude, unverändert übernehmen:\n' + n; b.textContent = 'Deine Anmerkungen kopieren';
+  b.onclick = function () { navigator.clipboard.writeText(text).then(function () { b.textContent = 'Kopiert. Jetzt im Projekt-Chat einfügen.'; }, function () { t.textContent = text; }); }; document.body.append(b);
+})();
+</script>
